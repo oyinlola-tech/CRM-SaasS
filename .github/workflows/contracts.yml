@@ -1,0 +1,29 @@
+name: Contracts
+on:
+  pull_request:
+    paths: ['packages/contracts/**', 'packages/sdkTypeScript/**', '.github/workflows/contracts.yml']
+  push:
+    branches: [main]
+    paths: ['packages/contracts/**', 'packages/sdkTypeScript/**', '.github/workflows/contracts.yml']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.24.0
+      - run: pnpm install --frozen-lockfile
+      - uses: bufbuild/buf-setup-action@v1
+        with:
+          version: v1.75.0
+      - run: cd packages/contracts && buf format -d --exit-code
+      - run: cd packages/contracts && buf lint
+      - run: make test-contracts
+      - run: git diff --exit-code -- packages/sdkTypeScript/src/health.ts

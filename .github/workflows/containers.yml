@@ -1,0 +1,37 @@
+name: Container build validation
+on:
+  pull_request:
+    paths: ['services/**', 'compose.yaml', '.github/workflows/containers.yml']
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --profile full config --quiet
+  service-images:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service:
+          [
+            controlPlane,
+            coreApi,
+            identity,
+            billing,
+            messaging,
+            webhookGateway,
+            automation,
+            aiGateway,
+            notifications,
+            voiceEngine,
+            aiRuntime,
+            knowledgeEngine,
+            analytics,
+            mediaEngine,
+            realtime,
+          ]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t crm-${{ matrix.service }} services/${{ matrix.service }}

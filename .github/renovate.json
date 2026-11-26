@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": true,
+  "rangeStrategy": "bump",
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "groupName": "pnpm workspace dependencies"
+    },
+    {
+      "matchManagers": ["gomod"],
+      "groupName": "Go service modules"
+    },
+    {
+      "matchManagers": ["cargo"],
+      "groupName": "Rust dependencies"
+    },
+    {
+      "matchManagers": ["uv"],
+      "groupName": "Python services"
+    },
+    {
+      "matchManagers": ["mix"],
+      "groupName": "Elixir dependencies"
+    },
+    {
+      "matchManagers": ["gradle"],
+      "groupName": "Android/KMP dependencies"
+    }
+  ]
+}

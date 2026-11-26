@@ -1,0 +1,18 @@
+name: iOS
+on:
+  pull_request:
+    paths: ['apps/ios/**', '.github/workflows/ios.yml']
+  push:
+    branches: [main]
+    paths: ['apps/ios/**', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen swiftlint swiftformat
+      - run: cd apps/ios && xcodegen generate && xcodebuild test -scheme CRMPlatform -destination 'platform=iOS Simulator,name=iPhone 17'
+      - run: cd apps/ios && swiftlint lint --strict
+      - run: cd apps/ios && swiftformat --lint Sources Tests

@@ -1,0 +1,18 @@
+name: Security checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  source-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/validation/checkSecrets.py
+      - run: git diff --check
+      - run: cargo install cargo-audit --locked && cargo audit --file services/mediaEngine/Cargo.lock
+      - run: cargo install cargo-deny --locked && cargo deny --manifest-path services/mediaEngine/Cargo.toml check

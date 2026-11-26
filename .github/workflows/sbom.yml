@@ -1,0 +1,17 @@
+name: SBOM
+on:
+  pull_request:
+    paths: ['services/**', 'packages/**', '.github/workflows/sbom.yml']
+permissions:
+  contents: read
+jobs:
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anchore/sbom-action@v0
+        with:
+          path: .
+          artifact-name: crm-platform-sbom.spdx.json
+          output-file: crm-platform-sbom.spdx.json
+          format: spdx-json
