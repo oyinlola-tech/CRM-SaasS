@@ -14,7 +14,7 @@ The versions below are repository targets or versions observed during Phase Zero
 | Bazel            | 9.3.3 (`.bazelversion`, repository wrapper) | Bzlmod metadata exists; full cross-language Bazel targets are not yet authoritative |
 | Docker           | 29.8.0 client/server                        | Docker Compose is used for local dependencies and profile validation                |
 
-| Docker Compose   | Docker Compose v2                            | Validates local profiles; not required for language unit tests                      |
+| Docker Compose | Docker Compose v2 | Validates local profiles; not required for language unit tests |
 
 ## Dependency management
 

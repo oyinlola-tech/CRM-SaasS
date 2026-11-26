@@ -38,7 +38,10 @@ jobs:
           go-version: '1.27.4'
           cache: true
       - run: go work sync
-      - run: test -z "$(gofmt -l $(find services -name '*.go'))"
+      - name: Check Go formatting
+        run: |
+          unformatted="$(find services -name '*.go' -print0 | xargs -0 gofmt -l)"
+          test -z "$unformatted"
       - run: for d in services/controlPlane services/coreApi services/identity services/billing services/messaging services/webhookGateway services/automation services/aiGateway services/notifications services/voiceEngine; do (cd "$d" && go test ./... && go vet ./...); done
   rust:
     runs-on: ubuntu-latest
