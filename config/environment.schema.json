@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crm-platform.invalid/schemas/environment.json",
+  "title": "Local CRM Platform Environment",
+  "type": "object",
+  "properties": {
+    "HTTP_ADDRESS": { "type": "string", "default": ":8080" },
+    "DATABASE_URL": { "type": "string", "format": "uri" },
+    "POSTGRES_HOST": { "type": "string", "default": "localhost" },
+    "POSTGRES_PORT": { "type": "integer", "minimum": 1, "maximum": 65535, "default": 5432 },
+    "POSTGRES_DATABASE": { "type": "string", "default": "crm" },
+    "POSTGRES_USER": { "type": "string", "default": "crm" },
+    "POSTGRES_PASSWORD": { "type": "string", "minLength": 1 },
+    "VALKEY_ADDRESS": { "type": "string", "default": "localhost:6379" },
+    "S3_ENDPOINT": { "type": "string", "format": "uri", "default": "http://localhost:9000" }
+  },
+  "additionalProperties": true
+}
