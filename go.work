@@ -1,0 +1,14 @@
+go 1.27.4
+
+use (
+	./services/aiGateway
+	./services/automation
+	./services/billing
+	./services/controlPlane
+	./services/coreApi
+	./services/identity
+	./services/messaging
+	./services/notifications
+	./services/voiceEngine
+	./services/webhookGateway
+)
