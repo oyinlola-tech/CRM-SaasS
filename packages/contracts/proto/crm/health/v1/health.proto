@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package crm.health.v1;
+
+// LivenessRequest has no caller-controlled health inputs.
+message LivenessRequest {}
+
+// LivenessResponse reports process liveness without deployment details.
+message LivenessResponse {
+  // The stable service identifier.
+  string service = 1;
+  // The current liveness state.
+  State status = 2;
+}
+
+// ReadinessRequest has no caller-controlled health inputs.
+message ReadinessRequest {}
+
+// ReadinessResponse reports whether the service accepts work.
+message ReadinessResponse {
+  // The stable service identifier.
+  string service = 1;
+  // The current readiness state.
+  State status = 2;
+}
+
+// State describes process liveness or readiness.
+enum State {
+  // STATE_UNSPECIFIED is reserved as the protobuf zero value.
+  STATE_UNSPECIFIED = 0;
+  // STATE_LIVE means the process is running.
+  STATE_LIVE = 1;
+  // STATE_READY means the service currently accepts work.
+  STATE_READY = 2;
+}
+
+// HealthService defines standard process availability probes.
+service HealthService {
+  // Liveness indicates whether the process should remain running.
+  rpc Liveness(LivenessRequest) returns (LivenessResponse);
+  // Readiness indicates whether the process accepts work.
+  rpc Readiness(ReadinessRequest) returns (ReadinessResponse);
+}
