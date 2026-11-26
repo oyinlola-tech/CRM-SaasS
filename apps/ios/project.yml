@@ -1,0 +1,25 @@
+name: CRMPlatform
+options:
+  bundleIdPrefix: com.ansofra
+  deploymentTarget:
+    iOS: '17.0'
+packages:
+  CRMPlatformApp:
+    path: .
+targets:
+  CRMPlatform:
+    type: application
+    platform: iOS
+    sources: [Sources/App]
+    dependencies:
+      - package: CRMPlatformApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ansofra.crm
+        SWIFT_VERSION: 6.0
+  CRMPlatformTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/CRMPlatformAppTests]
+    dependencies:
+      - target: CRMPlatform
