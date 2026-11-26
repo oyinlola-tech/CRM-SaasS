@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-26",
+  "apps": [
+    {
+      "name": "website",
+      "framework": "Next.js 16 App Router",
+      "build": "pnpm --filter @crm-platform/website build",
+      "test": "pnpm --filter @crm-platform/website test",
+      "dependencyProfile": "node",
+      "ownership": "Neutral Phase Zero starter only",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "path": "/api/health",
+        "meaning": "Application process readiness response"
+      }
+    },
+    {
+      "name": "dashboard",
+      "framework": "React/Vite",
+      "build": "pnpm --filter @crm-platform/dashboard build",
+      "test": "pnpm --filter @crm-platform/dashboard test",
+      "dependencyProfile": "web",
+      "ownership": "Neutral Phase Zero starter only",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "path": "/healthz.json",
+        "meaning": "Static deployment artifact availability only"
+      }
+    },
+    {
+      "name": "platformAdmin",
+      "framework": "React/Vite",
+      "build": "pnpm --filter @crm-platform/platformAdmin build",
+      "test": "pnpm --filter @crm-platform/platformAdmin test",
+      "dependencyProfile": "web",
+      "ownership": "Neutral Phase Zero starter only",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "path": "/healthz.json",
+        "meaning": "Static deployment artifact availability only"
+      }
+    },
+    {
+      "name": "developerPortal",
+      "framework": "React/Vite",
+      "build": "pnpm --filter @crm-platform/developerPortal build",
+      "test": "pnpm --filter @crm-platform/developerPortal test",
+      "dependencyProfile": "web",
+      "ownership": "Neutral Phase Zero starter only",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "path": "/healthz.json",
+        "meaning": "Static deployment artifact availability only"
+      }
+    },
+    {
+      "name": "booking",
+      "framework": "Next.js 16 App Router",
+      "build": "pnpm --filter @crm-platform/booking build",
+      "test": "pnpm --filter @crm-platform/booking test",
+      "dependencyProfile": "node",
+      "ownership": "Neutral Phase Zero starter only",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "path": "/api/health",
+        "meaning": "Application process readiness response"
+      }
+    },
+    {
+      "name": "chatWidget",
+      "framework": "Preact/Vite",
+      "build": "pnpm --filter @crm-platform/chat-widget build",
+      "test": "pnpm --filter @crm-platform/chat-widget test",
+      "dependencyProfile": "web",
+      "ownership": "Neutral Phase Zero starter only",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "path": "/healthz.json",
+        "meaning": "Static deployment artifact availability only"
+      }
+    },
+    {
+      "name": "desktop",
+      "framework": "Tauri/React/Vite",
+      "build": "pnpm --filter @crm-platform/desktop build",
+      "test": "pnpm --filter @crm-platform/desktop test",
+      "dependencyProfile": "Frontend build/test verified; Tauri native build delegated to desktop CI",
+      "ownership": "Neutral Phase Zero starter only",
+      "status": "SCAFFOLDED",
+      "healthProbe": {
+        "path": "/healthz.json",
+        "meaning": "Static deployment artifact availability only"
+      }
+    },
+    {
+      "name": "ios",
+      "framework": "Swift/SwiftUI",
+      "build": "xcodebuild -project ios.xcodeproj",
+      "test": "swift test",
+      "dependencyProfile": "macOS/Xcode blocked; Linux Swift test also blocked by missing libxml2.so.2",
+      "ownership": "Neutral Phase Zero starter only",
+      "status": "SCAFFOLDED",
+      "healthProbe": {
+        "type": "native startup/build/test checks",
+        "meaning": "Client application, no HTTP health endpoint"
+      }
+    },
+    {
+      "name": "android",
+      "framework": "Kotlin/Compose/Gradle",
+      "build": "./gradlew assembleDebug",
+      "test": "./gradlew test",
+      "dependencyProfile": "Android SDK available; assemble, unit tests, lint, Detekt, ktlint verified with JDK 21",
+      "ownership": "Neutral Phase Zero starter only",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "type": "native startup/build/test checks",
+        "meaning": "Client application, no HTTP health endpoint"
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "controlPlane",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/controlPlane && go build ./...",
+      "test": "cd services/controlPlane && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "coreApi",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/coreApi && go build ./...",
+      "test": "cd services/coreApi && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "identity",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/identity && go build ./...",
+      "test": "cd services/identity && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "billing",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/billing && go build ./...",
+      "test": "cd services/billing && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "messaging",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/messaging && go build ./...",
+      "test": "cd services/messaging && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "webhookGateway",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/webhookGateway && go build ./...",
+      "test": "cd services/webhookGateway && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "automation",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/automation && go build ./...",
+      "test": "cd services/automation && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "aiGateway",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/aiGateway && go build ./...",
+      "test": "cd services/aiGateway && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "notifications",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/notifications && go build ./...",
+      "test": "cd services/notifications && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "voiceEngine",
+      "framework": "Go 1.26 + Chi",
+      "build": "cd services/voiceEngine && go build ./...",
+      "test": "cd services/voiceEngine && go test ./...",
+      "dependencyProfile": "go.mod",
+      "ownership": "Ansofra service layers; minimal health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "aiRuntime",
+      "framework": "Python 3.14 + FastAPI",
+      "build": "uv build --directory services/aiRuntime",
+      "test": "uv run --directory services/aiRuntime pytest",
+      "dependencyProfile": "uv default + optional ai/retrieval/ml/documents/voice groups",
+      "ownership": "Ansofra service package; health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "knowledgeEngine",
+      "framework": "Python 3.14 + FastAPI",
+      "build": "uv build --directory services/knowledgeEngine",
+      "test": "uv run --directory services/knowledgeEngine pytest",
+      "dependencyProfile": "uv default + optional ai/retrieval/ml/documents/voice groups",
+      "ownership": "Ansofra service package; health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "analytics",
+      "framework": "Python 3.14 + FastAPI",
+      "build": "uv build --directory services/analytics",
+      "test": "uv run --directory services/analytics pytest",
+      "dependencyProfile": "uv default + optional ai/retrieval/ml/documents/voice groups",
+      "ownership": "Ansofra service package; health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "mediaEngine",
+      "framework": "Rust stable + Axum",
+      "build": "cd services/mediaEngine && cargo build --locked",
+      "test": "cd services/mediaEngine && cargo test --locked",
+      "dependencyProfile": "Cargo workspace",
+      "ownership": "Ansofra source layers; health-only bootstrap",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    },
+    {
+      "name": "realtime",
+      "framework": "Elixir/OTP + Phoenix/Bandit",
+      "build": "cd services/realtime && mix compile",
+      "test": "cd services/realtime && mix test",
+      "dependencyProfile": "Mix",
+      "ownership": "Realtime delivery only; unauthenticated sockets fail closed",
+      "status": "INITIALIZED",
+      "healthProbe": {
+        "method": "GET",
+        "paths": ["/health/live", "/health/ready"],
+        "meaning": "Process-level starter probe; dependency readiness not yet implemented"
+      }
+    }
+  ],
+  "infrastructureProfiles": [
+    "core",
+    "messaging",
+    "ai",
+    "analytics",
+    "observability",
+    "identity",
+    "integration",
+    "full"
+  ],
+  "notes": [
+    "No customer workflows are implemented.",
+    "Verification status must be updated only after commands are run.",
+    "Native iOS compilation requires macOS with Xcode.",
+    "Current package registry versions are locked in pnpm-lock.yaml; platform-specific dependencies are not bundled into core profiles.",
+    "Bazel module graph resolution result was not captured; no full Bazel build is claimed.",
+    "All 15 backend service starters expose and test liveness and readiness routes; make check-health verifies the matrix.",
+    "Next.js website/booking expose tested /api/health routes; SPA/Tauri clients publish /healthz.json static probe assets.",
+    "Native iOS/Android clients use platform startup/build/test checks and are not HTTP services.",
+    "make validate passed locally, including frozen web type/lint/test checks, all backend unit tests, language formatting/lint/type checks, health, Buf, actionlint, architecture, tenancy, docs, configuration, and contract checks.",
+    "Android assembleDebug, unit tests, lint, Detekt, and ktlint passed locally with JDK 21.",
+    "Web pnpm frozen install, Prettier, ESLint, TypeScript, tests, and production builds passed locally.",
+    "Bazel module graph resolution result was not captured; no full Bazel service build is claimed."
+  ]
+}
