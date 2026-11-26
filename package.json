@@ -1,0 +1,29 @@
+{
+  "name": "@crm-platform/root",
+  "private": true,
+  "packageManager": "pnpm@11.24.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --recursive --if-present build",
+    "lint": "eslint apps packages && pnpm --recursive --if-present lint",
+    "test": "pnpm --recursive --if-present test",
+    "typecheck": "pnpm --recursive --if-present typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:architecture": "python3 scripts/validation/checkArchitecture.py",
+    "check:file-length": "python3 scripts/validation/checkFileLength.py",
+    "check:function-length": "python3 scripts/validation/checkFunctionLength.py",
+    "validate": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:architecture && pnpm check:file-length"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "openapi-typescript": "7.9.1",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "4.1.2"
+  }
+}
