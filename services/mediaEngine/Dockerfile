@@ -1,8 +1,8 @@
-FROM rust:1.99-bookworm AS build
+FROM rust:1.100.0-bookworm AS build
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
-RUN cargo build --release
+RUN cargo build --release --locked
 FROM gcr.io/distroless/cc-debian12:nonroot
 COPY --from=build /src/target/release/media-engine /media-engine
 USER nonroot:nonroot
