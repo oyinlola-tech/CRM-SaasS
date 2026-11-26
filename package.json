@@ -1,9 +1,9 @@
 {
   "name": "@crm-platform/root",
   "private": true,
-  "packageManager": "pnpm@11.24.0",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=26.13.1"
   },
   "scripts": {
     "build": "pnpm --recursive --if-present build",
