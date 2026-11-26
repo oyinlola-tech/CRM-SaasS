@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+buf_path="$(go env GOPATH)/bin/buf"
+if [[ -x "$buf_path" ]] && [[ "$("$buf_path" --version)" == "1.75.0" ]]; then
+  exec "$buf_path" "$@"
+fi
+echo "Buf CLI 1.75.0 is required. Run make bootstrap to install the pinned version." >&2
+exit 127

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if command -v bazelisk >/dev/null 2>&1; then exec bazelisk "$@"; fi
+if command -v bazel >/dev/null 2>&1; then exec bazel "$@"; fi
+if command -v go >/dev/null 2>&1; then
+  bazelisk_path="$(go env GOPATH)/bin/bazelisk"
+  if [[ -x "$bazelisk_path" ]]; then exec "$bazelisk_path" "$@"; fi
+fi
+echo "Bazel is not installed. Install Bazelisk; the required version is pinned in .bazelversion." >&2
+exit 127
