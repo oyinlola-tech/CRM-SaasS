@@ -11,7 +11,7 @@ jobs:
   ios:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: brew install xcodegen swiftlint swiftformat
       - run: cd apps/ios && xcodegen generate && xcodebuild test -scheme CRMPlatform -destination 'platform=iOS Simulator,name=iPhone 17'
       - run: cd apps/ios && swiftlint lint --strict
