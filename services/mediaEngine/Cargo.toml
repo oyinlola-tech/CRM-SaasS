@@ -21,6 +21,7 @@ telemetry = ["dep:opentelemetry", "dep:opentelemetry-otlp", "dep:tracing-opentel
 
 [dependencies.sqlx]
 version = "0.8"
+default-features = false
 features = ["runtime-tokio-rustls", "postgres"]
 optional = true
 
@@ -30,7 +31,7 @@ features = ["cmake-build"]
 optional = true
 
 [dependencies.wasmtime]
-version = "38"
+version = "50.0.2"
 optional = true
 
 [dependencies.rayon]

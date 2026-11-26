@@ -20,6 +20,8 @@ The required `Validate` workflow runs on every pull request and push to `main`; 
 
 The native jobs require macOS/Xcode or Android SDK and cannot be replaced by Linux-only checks. Workflow definitions live in `.github/workflows/`. CI does not deploy infrastructure. Review hosted check results on the pull request; a local check or workflow file alone is not evidence that a hosted run passed.
 
+CodeQL uses source-only extraction for TypeScript and Python, the pinned Go toolchain for Go autobuild, an explicit Android Gradle build for Java/Kotlin, and the generated Xcode project plus iOS simulator test build for Swift. The pnpm workspace enforces a seven-day minimum release age; exact package-version exceptions are limited to reviewed versions already recorded in the lockfile.
+
 ## Local equivalents
 
 Web `lint` runs ESLint and the package-level compiler checks; `typecheck` repeats TypeScript and adds Python Pyright as a separate typed-analysis gate. Run `make validate`, `make lint`, `make typecheck`, and `make format-check`. Use `make build` for web and backend builds. Native equivalents are `apps/android/gradlew assembleDebug testDebugUnitTest lint detekt ktlintCheck` with JDK 21, and the `ios.yml` commands on macOS. Desktop native compilation needs Tauri's Linux system libraries; `desktop.yml` installs them on its runner.
