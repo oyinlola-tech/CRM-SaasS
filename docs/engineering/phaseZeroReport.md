@@ -21,7 +21,7 @@ The `make validate` passed locally after the final workflow changes. That includ
 - Go 1.26.7
 - Rust/Cargo 1.99.0
 - Python 3.14.8 and uv 0.12.20
-- Node.js 24.19.0 and pnpm 11.24.0
+- Node.js 26.13.1 and pnpm 11.24.0
 - Elixir 1.20.4 / OTP 29
 - Swift 6.4.2 on Linux (no Xcode)
 - Java 21.0.13; Gradle wrapper 8.14.3
