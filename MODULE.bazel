@@ -1,0 +1,10 @@
+module(
+    name = "crm_platform",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "rules_go", version = "0.59.0")
+bazel_dep(name = "gazelle", version = "0.47.0")
+bazel_dep(name = "rules_python", version = "1.6.3")
+bazel_dep(name = "rules_rust", version = "0.63.0")
+bazel_dep(name = "aspect_rules_js", version = "2.1.3")
