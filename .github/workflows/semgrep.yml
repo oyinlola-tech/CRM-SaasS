@@ -12,6 +12,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          python-version: '3.15.2'
       - run: python -m pip install --disable-pip-version-check semgrep
       - run: semgrep scan --config p/default --error --exclude node_modules --exclude '**/deps/**' .
