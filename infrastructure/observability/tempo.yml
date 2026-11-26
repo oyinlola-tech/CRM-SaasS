@@ -1,0 +1,10 @@
+server:
+  http_listen_port: 3200
+query_frontend:
+  search:
+    backend: local
+storage:
+  trace:
+    backend: local
+    local:
+      path: /tmp/tempo/traces

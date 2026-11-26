@@ -1,0 +1,4 @@
+route:
+  receiver: local-development
+receivers:
+  - name: local-development
