@@ -1,0 +1,156 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    profiles: [core, messaging, ai, analytics, identity, integration, full]
+    environment:
+      POSTGRES_DB: crm
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: local-only-change-me
+    ports: ['5432:5432']
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U crm -d crm']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  valkey:
+    image: valkey/valkey:8.1-alpine
+    profiles: [core, full]
+    ports: ['6379:6379']
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    profiles: [core, full]
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: localdev
+      MINIO_ROOT_PASSWORD: local-only-minio-password
+    ports: ['9000:9000', '9001:9001']
+    volumes: [minio_data:/data]
+  kafka:
+    image: apache/kafka:4.1.0
+    profiles: [messaging, full]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+    ports: ['9092:9092']
+  temporal:
+    image: temporalio/auto-setup:1.29.1
+    profiles: [messaging, ai, full]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: crm
+      POSTGRES_PWD: local-only-change-me
+      POSTGRES_SEEDS: postgres
+    ports: ['7233:7233']
+  qdrant:
+    image: qdrant/qdrant:v1.15.4
+    profiles: [ai, full]
+    ports: ['6333:6333', '6334:6334']
+    volumes: [qdrant_data:/qdrant/storage]
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.9
+    profiles: [analytics, full]
+    environment:
+      CLICKHOUSE_DB: analytics
+      CLICKHOUSE_USER: crm
+      CLICKHOUSE_PASSWORD: local-only-change-me
+    ports: ['8123:8123', '9002:9000']
+    volumes: [clickhouse_data:/var/lib/clickhouse]
+  opensearch:
+    image: opensearchproject/opensearch:3.3.0
+    profiles: [analytics, full]
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: 'true'
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    ports: ['9200:9200', '9600:9600']
+    volumes: [opensearch_data:/usr/share/opensearch/data]
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    profiles: [identity, full]
+    command: start-dev --import-realm
+    volumes: ['./infrastructure/identity/keycloak:/opt/keycloak/data/import:ro']
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: local-only-admin-password
+    ports: ['8081:8080']
+  openfga:
+    image: openfga/openfga:v1.9.2
+    profiles: [identity, full]
+    command: run
+    environment:
+      OPENFGA_DATASTORE_ENGINE: memory
+    ports: ['8082:8080', '8083:8081']
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    profiles: [integration, full]
+    ports: ['8474:8474', '8666:8666']
+  localstack:
+    image: localstack/localstack:4.8.1
+    profiles: [messaging, integration, full]
+    environment:
+      SERVICES: sqs
+      AWS_DEFAULT_REGION: us-east-1
+    ports: ['4566:4566']
+    volumes: ['./infrastructure/messaging/localstack-init:/etc/localstack/init/ready.d:ro']
+  nats:
+    image: nats:2.11-alpine
+    profiles: [messaging, full]
+    command: ['-js', '-m', '8222']
+    ports: ['4222:4222', '8222:8222']
+  prometheus:
+    image: prom/prometheus:v3.6.0
+    profiles: [observability, full]
+    command: ['--config.file=/etc/prometheus/prometheus.yml', '--storage.tsdb.path=/prometheus']
+    volumes: ['./infrastructure/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro']
+    ports: ['9090:9090']
+  grafana:
+    image: grafana/grafana:12.2.0
+    profiles: [observability, full]
+    ports: ['3000:3000']
+  loki:
+    image: grafana/loki:3.5.6
+    profiles: [observability, full]
+    command: ['-config.file=/etc/loki/local-config.yaml']
+    ports: ['3100:3100']
+  tempo:
+    image: grafana/tempo:2.9.0
+    profiles: [observability, full]
+    command: ['-config.file=/etc/tempo.yaml']
+    volumes: ['./infrastructure/observability/tempo.yml:/etc/tempo.yaml:ro']
+    ports: ['3200:3200', '4317:4317', '4318:4318']
+  pyroscope:
+    image: grafana/pyroscope:1.16.0
+    profiles: [observability, full]
+    ports: ['4040:4040']
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.137.0
+    profiles: [observability, full]
+    command: ['--config=/etc/otelcol/config.yaml']
+    volumes: ['./infrastructure/observability/otel-collector.yml:/etc/otelcol/config.yaml:ro']
+    ports: ['4319:4317', '4320:4318', '8889:8888']
+volumes:
+  postgres_data:
+  minio_data:
+  qdrant_data:
+  clickhouse_data:
+  opensearch_data:
