@@ -1,0 +1,10 @@
+**/.git
+**/node_modules
+**/.venv
+**/target
+**/dist
+**/.next
+**/coverage
+.env
+.env.*
+!.env.example
