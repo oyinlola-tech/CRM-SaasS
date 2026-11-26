@@ -1,0 +1,8 @@
+version: '2'
+run:
+  timeout: 5m
+linters:
+  default: standard
+  enable: [govet, staticcheck, errcheck, ineffassign, unused]
+formatters:
+  enable: [gofmt, goimports]
